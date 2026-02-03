@@ -7,9 +7,9 @@ Installing the prerequisites for RDMO differs on the different operating systems
 We recommend to install the prerequisites using the packaging system of your distribution. Use the following commands for Debian/Ubuntu or RHEL/CentOS.
 
 ```{eval-rst}
-.. tabs::
+.. tab-set::
 
-   .. code-tab:: bash Debian/Ubuntu
+   .. tab-item:: Debian/Ubuntu
 
       sudo apt install \
          build-essential \
@@ -33,7 +33,7 @@ We recommend to install the prerequisites using the packaging system of your dis
       sudo apt install \
          texlive-luatex
 
-   .. code-tab:: bash RHEL/CentOS
+   .. tab-item:: bash RHEL/CentOS
 
       sudo yum install \
          gcc \
