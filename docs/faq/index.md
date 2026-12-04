@@ -2,31 +2,31 @@
 
 ## For users
 
-### How can I export my data mangement plan?
+### How can I export my data management plan?
 
 In a project you have two options to export your data management plan.
 
-1) open the project and select "View answers" from the options menu on the right. You can then export your answers in different file formats.
+1. Open the project and select "View answers" from the options menu on the right. You can then export your answers in different file formats.
 
-2) Some catalogs provide specific views that allow you to export the data management plan iusing a predefined template, for example, to meet the requirements of a funding organization.
+2. Some catalogs provide specific views that allow you to export the data management plan using a predefined template, for example, to meet the requirements of a funding organization.
 
 ### Can I transfer my project to another RDMO instance?
 
-In general, you can export your project as an xml file and import it into another RDMO instance. 
+In general, you can export your project as an XML file and import it into another RDMO instance.
 
-However, whether you can continue working with the same catalog depends on the configuration and if the same or a compatible catalog is available on the target instance. 
+However, whether you can continue working with the same catalog depends on the configuration and whether the same or a compatible catalog is available on the target instance.
 
 ### Can I change the catalog of an existing project?
 
 Yes. You can change the catalog without losing your answers.
 
-However, not all catalogs are interoperable. Answers associated with questions that are not used in the new catalog will remain stored in the project but will not be displayed in the new interview. 
+However, not all catalogs are interoperable. Answers associated with questions that are not used in the new catalog will remain stored in the project but will not be displayed in the new interview.
 
 ### Can data management plans in RDMO be versioned and cited?
 
-Snapshots capture the state of a project at a particular point in time. You can create a snapshot on the project page. 
+Snapshots capture the state of a project at a particular point in time. You can create a snapshot on the project page.
 
-Plans cannot be published directly on RDMO, but you can export the current state of a project or a snapshot and publish it separately, for example in a repository that assigns persistent identifiers, making the published version citable. 
+Plans cannot be published directly from RDMO, but you can export the current state of a project or a snapshot and publish it separately, for example in a repository that assigns persistent identifiers, making the published version citable.
 
 ### How can I collaborate with others on a data management plan?
 
@@ -82,7 +82,7 @@ See [User role concept in projects](../management/roles.md).
 
 ### Which user groups are available?
 
-See [Users and Groups](../administration/users.md)
+See [Users and Groups](../administration/users.md).
 
 ### Does RDMO support multi-tenancy?
 
@@ -104,7 +104,7 @@ For further information, see the [RDMO website](https://rdmorganiser.github.io/)
 
 You can get in touch with the RDMO association directly or join our Matrix channel to connect with the community.
 
-See the [RDMO website](https://rdmorganiser.github.io/)
+See the [RDMO website](https://rdmorganiser.github.io/).
 
 ### I found a bug. What should I do?
 
