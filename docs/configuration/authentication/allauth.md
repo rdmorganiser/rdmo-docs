@@ -70,25 +70,24 @@ SOCIALACCOUNT_EMAIL_AUTHENTICATION = True               # match provider emails 
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True  # create permanent connection for matched socialaccounts and users
 ```
 
-With this configuration the email provided by the social provider will be used to match an existing account. **Using this implies that the provider is fully trusted to provide only validated email addresses.** If the provider yields the email of an existing user for a social login attempt by someone else, this person will be able to take over that account. This is particularly dangerous when the provider returns *unverified* email addresses. 
+With this configuration the email provided by the social provider will be used to match an existing account. **Using this implies that the provider is fully trusted to provide only validated email addresses.** If the provider yields the email of an existing user for a social login attempt by someone else, this person will be able to take over that account. Only email addresses that the provider marks as verified are used for matching, so it is crucial that this flag can be trusted. This is particularly dangerous with self-hosted or generic OpenID Connect providers (e.g. Keycloak), where users might be able to change their email address without verification, or where the `email_verified` claim is not set correctly.
+
+`SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True` additionally connects the social account to the matched user on the first login. Without it, the user is only logged in, but the accounts are not connected. If the email address changes later (at the provider or in RDMO), the existing account can no longer be found, and the next social login will either create a new account or be rejected (if `SOCIALACCOUNT_SIGNUP = False`).
+
+Please note that if the email address of the existing account has not been verified in RDMO (e.g. for accounts created by admins), django-allauth will remove the password of that account on the first social login. Afterwards, the user can only log in via the social provider.
 
 Instead of the global setting above, it can also be enabled selectively per provider. Example configuration for GitHub:
 
 ```python
-SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True  # global setting as above
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True  # only available as a global setting
 SOCIALACCOUNT_PROVIDERS = {
     'github': {
         'EMAIL_AUTHENTICATION': True,  # match provider emails to existing accounts for this provider
-        'SCOPE': ['user:email'],       # the email scope is needed to obtain emails from GitHub
-        'APPS': [
-            {
-                'client_id': '...',
-                'secret': '...'
-            }
-        ]
     }
 }
 ```
+
+Alternatively, email authentication can be enabled for a single social application in the admin interface by adding `{"email_authentication": true}` to the *Settings* field of the respective social application. This takes precedence over the settings in `config/settings/local.py`.
 
 ### Groups
 
