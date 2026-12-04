@@ -98,21 +98,18 @@ Add `--validate` to check the generated schema for errors.
 
 /api/v1/conditions/conditions
 /api/v1/conditions/conditions/{id}
-/api/v1/conditions/relations
 
 /api/v1/core/groups
 /api/v1/core/groups/{id}
-/api/v1/core/settings
 /api/v1/core/sites
 /api/v1/core/sites/{id}
-/api/v1/core/templates
 
 /api/v1/domain/attributes
 /api/v1/domain/attributes/{id}
 
-/api/v1/options/options
 /api/v1/options/optionsets
 /api/v1/options/optionsets/{id}
+/api/v1/options/options
 /api/v1/options/options/{id}
 
 /api/v1/projects/projects
