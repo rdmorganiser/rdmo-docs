@@ -947,7 +947,7 @@ This text is always visible. {more} This text is only visible when the section i
 
 #### Markdown templates
 
-Markdown templates allow predefined text blocks to be reused across multiple questions and catalogues. Their content can be maintained centrally without having to update each catalogue individually.
+Markdown templates allow predefined text blocks to be reused across multiple questions and catalogs. Their content can be maintained centrally without having to update each catalogue individually.
 
 Markdown templates must be defined and configured at the server level by an instance administrator. They cannot be created or modified through the management interface.
 
