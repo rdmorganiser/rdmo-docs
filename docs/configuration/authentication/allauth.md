@@ -61,6 +61,34 @@ to your `config/settings/local.py`. The setting `SOCIALACCOUNT = True` is used b
 
 Once the installation is complete, the credentials of your OAUTH provider need to be entered in the admin interface. This is covered in the [administration chapter](../../administration/allauth) of this documentation.
 
+### Email authentication
+
+When social accounts are enabled after users have been already created by admins or via the registration, those existing users need to connect their existing account manually to the respective social account. If they just log in via the social provider, a separate (and usually unwanted) account will be created. To prevent this, django-allauth provides the following settings:
+
+```python
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True               # match provider emails to existing accounts
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True  # create permanent connection for matched socialaccounts and users
+```
+
+With this configuration the email provided by the social provider will be used to match an existing account. **Using this implies that the provider is fully trusted to provide only validated email addresses.** If the provider yields the email of an existing user for a social login attempt by someone else, this person will be able to take over that account. Only email addresses that the provider marks as verified are used for matching, so it is crucial that this flag can be trusted. This is particularly dangerous with self-hosted or generic OpenID Connect providers (e.g. Keycloak), where users might be able to change their email address without verification, or where the `email_verified` claim is not set correctly.
+
+`SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True` additionally connects the social account to the matched user on the first login. Without it, the user is only logged in, but the accounts are not connected. If the email address changes later (at the provider or in RDMO), the existing account can no longer be found, and the next social login will either create a new account or be rejected (if `SOCIALACCOUNT_SIGNUP = False`).
+
+Please note that if the email address of the existing account has not been verified in RDMO (e.g. for accounts created by admins), django-allauth will remove the password of that account on the first social login. Afterwards, the user can only log in via the social provider.
+
+Instead of the global setting above, it can also be enabled selectively per provider. Example configuration for GitHub:
+
+```python
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True  # only available as a global setting
+SOCIALACCOUNT_PROVIDERS = {
+    'github': {
+        'EMAIL_AUTHENTICATION': True,  # match provider emails to existing accounts for this provider
+    }
+}
+```
+
+Alternatively, email authentication can be enabled for a single social application in the admin interface by adding `{"email_authentication": true}` to the *Settings* field of the respective social application. This takes precedence over the settings in `config/settings/local.py`.
+
 ### Groups
 
 RDMO can be configured to add users from certain 3rd party accounts automatically to certain groups, e.g. 
