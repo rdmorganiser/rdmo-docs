@@ -347,7 +347,7 @@ But it is not ideal, as the semantics indicate that it is the e-mail address of 
 
 * Click on the edit (pencil) icon to edit the *Page*.
 
-### Adding Questions to Pages
+### Adding a Question with an Option set to the Page
 
 We will now add another new element, a [*Question*](#questions), to our *Page*.
 * Click on `Create new question` in the *Elements* area.
@@ -432,7 +432,7 @@ You can fill in the first creator's data. Note that there should be a button to 
 ![](../_static/img/how-to-guide/ds_creator.PNG)
 > *Add a new Creator*
 
-Finally, you should see a radio button menu. The available options are defined in the [*Optionset*](#option-sets) that we linked when [setting  up the question](#adding-questions-to-pages). If we wanted different options, e.g. different data volumes, we would have to create a new [*Optionset*](#option-sets). 
+Finally, you should see a radio button menu. The available options are defined in the [*Optionset*](#option-sets) that we linked when [setting  up the question](#adding-a-question-with-an-option-set-to-the-page). If we wanted different options, e.g. different data volumes, we would have to create a new [*Optionset*](#option-sets). 
 
 ## How to add Options to your RDMO
 

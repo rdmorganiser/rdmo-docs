@@ -347,13 +347,13 @@ In order to include specific plugins into the development setup simply clone the
 
       .. code-block:: bash
 
-         git clone https://github.com/rdmorganiser/rdmo-plugins
-
-      git clone https://github.com/rdmorganiser/rdmo-plugins-madmp
+         git clone https://github.com/rdmorganiser/rdmo-plugins-madmp
 
    .. tab-item:: SSH
 
-      git clone git@github.com:rdmorganiser/rdmo-plugins-madmp
+      .. code-block:: bash
+
+         git clone git@github.com:rdmorganiser/rdmo-plugins-madmp
 ```
 
 Then the plugin can be added to the `env` for `rdmo-app` or `rdmo` also in _editable_ mode using:
