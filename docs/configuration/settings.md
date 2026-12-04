@@ -6,6 +6,8 @@ In the following all settings, which can be changed from their default values to
 
 ---
 
+## General Settings
+
 ### DEBUG
 
 Default: `False`
@@ -84,7 +86,7 @@ Enables or disables the ability for users to delete their profiles.
 
 Default: `False`
 
-Enables or disables the account management system.
+Enables or disables local user accounts (via [django-allauth](https://docs.allauth.org)), e.g. login with username and password, password reset and email confirmation.
 
 ### ACCOUNT_SIGNUP
 
@@ -96,19 +98,13 @@ Enables or disables user signup functionality.
 
 Default: `[]`
 
-Defines groups that users can be assigned to during signup.
+List of group names. Users are automatically added to these groups when they sign up.
 
 ### ACCOUNT_TERMS_OF_USE
 
 Default: `False`
 
 Enables or disables terms of use acceptance during signup.
-
-### ACCOUNT_ACTIVATION_DAYS
-
-Default: `7`
-
-Number of days after which account activation links expire.
 
 ### ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS
 
@@ -156,7 +152,13 @@ Enables or disables signup via social accounts.
 
 Default: `[]`
 
-Defines groups that users can be assigned to during social account signup.
+Defines groups that users are automatically added to when they sign up via a social account. The setting is a dictionary that maps the provider id to a list of group names, e.g.:
+
+```python
+SOCIALACCOUNT_GROUPS = {
+    'orcid': ['orcid_users'],
+}
+```
 
 ## Shibboleth Authentication
 
@@ -182,7 +184,7 @@ URL to the Shibboleth logout endpoint.
 
 Default: `None`
 
-Pattern to extract username from Shibboleth attributes.
+Regular expression, which is matched against the username on logout. Only users whose username matches are also logged out from Shibboleth (redirected to `SHIBBOLETH_LOGOUT_URL`). If `None`, all users are logged out from Shibboleth.
 
 ## Internationalization Settings
 
@@ -246,7 +248,13 @@ Default email address to use for sending emails.
 
 Default: `[]`
 
-List of email recipients for notifications.
+List of `(email, label)` tuples, which are offered as recipients when an issue is sent by email, e.g.:
+
+```python
+EMAIL_RECIPIENTS_CHOICES = [
+    ('support@example.com', 'Support team'),
+]
+```
 
 ### EMAIL_RECIPIENTS_INPUT
 
@@ -264,7 +272,7 @@ Default:
 {
     'projects': [
         'projects-table',
-        'create-project',OPTIONSET_PROVIDERS
+        'create-project',
         'import-project',
         'support-info'
     ],
@@ -287,7 +295,7 @@ Default:
 }
 ```
 
-Controls which UI elements are displayed in different project contexts.
+Controls which tutorial overlays (the interactive help shown on top of the interface) are available on the different pages.
 
 ### EXPORT_FORMATS
 
@@ -310,19 +318,27 @@ List of supported export formats for project data.
 
 ### EXPORT_REFERENCE_ODT_VIEWS
 
-Default `{}`
+Default: `{}`
+
+Dictionary that maps the URI of a view to the path of a custom reference document, which is used by pandoc for the `.odt` export of this view.
 
 ### EXPORT_REFERENCE_DOCX_VIEWS
 
-Default `{}`
+Default: `{}`
+
+Dictionary that maps the URI of a view to the path of a custom reference document, which is used by pandoc for the `.docx` export of this view.
 
 ### EXPORT_REFERENCE_ODT
 
 Default: `None`
 
+Path to a custom reference document, which is used by pandoc for all `.odt` exports (unless a view-specific one is set in `EXPORT_REFERENCE_ODT_VIEWS`).
+
 ### EXPORT_REFERENCE_DOCX
 
 Default: `None`
+
+Path to a custom reference document, which is used by pandoc for all `.docx` exports (unless a view-specific one is set in `EXPORT_REFERENCE_DOCX_VIEWS`).
 
 ### EXPORT_PANDOC_ARGS
 
@@ -330,7 +346,7 @@ Default:
 
 ```python
 {
-    'pdf': ['-V', 'geometry:a4paper, margin=1in', '--pdf-engine=xelatex'],
+    'pdf': ['-V', 'geometry:a4paper, margin=1in', '--pdf-engine=lualatex'],
     'rtf': ['--standalone']
 }
 ```
@@ -386,9 +402,11 @@ List of supported project export formats.
 
 Default: `[]`
 
+List of export formats for snapshots, in the same format as `PROJECT_EXPORTS`. When set, the export options are shown for each snapshot.
+
 ### PROJECT_IMPORTS
 
-Default: `[]`
+Default:
 
 ```python
 [
@@ -402,17 +420,7 @@ List of supported project import formats.
 
 Default: `[]`
 
-### PROJECT_QUESTIONS_AUTOSAVE
-
-Default: `True`
-
-Controls whether project question responses are automatically saved while users are filling out forms.
-
-### PROJECT_QUESTIONS_CYCLE_SETS
-
-Default: `False`
-
-Controls whether cycle sets are enabled for project questions.
+List of keys from `PROJECT_IMPORTS`, which are shown as separate entries in the project sidebar.
 
 ### PROJECT_FILE_QUOTA
 
@@ -430,19 +438,13 @@ Enables or disables sending issues to users.
 
 Default: `None`
 
-Timeout for project invitations.
+Time in seconds after which project invitations expire. If `None`, invitations never expire.
 
 ### PROJECT_SEND_INVITE
 
 Default: `True`
 
 Enables or disables sending invitations to users.
-
-### PROJECT_REMOVE_VIEWS
-
-Default: `True`
-
-Enables or disables removal of views from projects.
 
 ### PROJECT_CREATE_RESTRICTED
 
@@ -630,7 +632,7 @@ Regular expression for phone number validation.
 
 Default: `'http://example.com/terms'`
 
-Default URI prefix used for terms and conditions.
+URI prefix used to build the URIs of content elements (e.g. attributes, options, conditions, questions, tasks and views) when no URI prefix is set on the element itself.
 
 ### REPLACE_MISSING_TRANSLATION
 
