@@ -4,7 +4,11 @@
 [![License](https://img.shields.io/github/license/rdmorganiser/rdmo?style=flat)](https://github.com/rdmorganiser/rdmo/blob/master/LICENSE)
 [![Documentation status](https://readthedocs.org/projects/rdmo/badge/?version=latest)](http://rdmo.readthedocs.io/en/latest/?badge=latest)
 
-RDMO is a tool to support the systematic planning, organisation and implementation of the data management throughout the course of a research project. RDMO is funded by the Deutsche Forschungsgemeinschaft (DFG).
+RDMO is a tool to support the systematic planning, organisation and implementation of the data management throughout the course of a research project. 
+
+RDMO enables researchers to create and maintain interactive, machine-actionable data management plans (DMPs) by answering structured questionnaires (catalogs).
+
+RDMO was originally developed within a project funded by the German Research Foundation (DFG) between 2015 and 2020. Today, the software is maintained and further developed by an active community under the umbrella of the non-profit RDMO association ([Research Data Management Organiser e.V.](https://rdmo.org/)).
 
 ## English documentation
 
