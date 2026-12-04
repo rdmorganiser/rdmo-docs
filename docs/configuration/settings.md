@@ -2,7 +2,7 @@
 
 RDMO can be customized using various settings. Since RDMO is based on Django, we use its [built-in settings system](https://docs.djangoproject.com/en/stable/topics/settings/). Almost every setting has a default value, which is set in the RDMO package in [rdmo/core/settings.py](https://github.com/rdmorganiser/rdmo/blob/main/rdmo/core/settings.py).
 
-In the following all settings, which can be changed from their default values to customize your particular RDMO instance are described in detail.
+In the following, the settings that can be changed from their default values to customize your particular RDMO instance are described.
 
 ---
 
@@ -22,13 +22,13 @@ Default: `False`
 
 Debug mode. When enabled, this provides detailed error messages and debugging information, which is useful during development but should never be enabled in production environments due to security risks.
 
-See also [DEBUG](https://docs.djangoproject.com/en/stable/ref/settings/#std:setting-DEBUG) in the Django documentation.
+See also: [DEBUG](https://docs.djangoproject.com/en/stable/ref/settings/#std:setting-DEBUG) in the Django documentation.
 
 ### ALLOWED_HOSTS
 
 Default: `[]`
 
-List of allowed hosts for this app. If your instance runs under `https://rdmo.example.com` the list needs to contain `rdmo.example.com`.
+List of allowed hosts for this app. If your instance runs under `https://rdmo.example.com`, the list would contain `rdmo.example.com`.
 
 This setting is used for security purposes to prevent HTTP Host header attacks. It should contain the domain names or IP addresses that are allowed to serve your application.
 
@@ -36,22 +36,36 @@ See also: [General settings](general.md) and [ALLOWED_HOSTS](https://docs.django
 
 ### INSTALLED_APPS
 
-The list of Django apps for this RDMO instance. By default, it contains the main Django apps, the RDMO apps from the RDMO package and some 3rd party packages. A theme and or plugins need to be added to this list when used, e.g.:
+The list of Django apps for this RDMO instance. By default, it contains the main Django apps, the RDMO apps from the RDMO package and some 3rd party packages. If you use a theme and/or plugins, they can be added to this list, e.g.:
 
 ```python
 from . import INSTALLED_APPS
 INSTALLED_APPS += ['rdmo_theme', 'rdmo_plugin']
 ```
 
-See also [INSTALLED_APPS](https://docs.djangoproject.com/en/stable/ref/settings/#std:setting-INSTALLED_APPS) in the Django documentation.
+See also: [INSTALLED_APPS](https://docs.djangoproject.com/en/stable/ref/settings/#std:setting-INSTALLED_APPS) in the Django documentation.
 
 ### BASE_URL
 
 Default: `None`
 
-Path prefix, when RDMO runs under an alias, e.g. `BASE_URL = '/rdmo'` for `https://example.com/rdmo`. This setting is prepended to the URL settings (e.g. `LOGIN_URL`, `STATIC_URL`, `MEDIA_URL`) and cookie paths.
+Path prefix used when RDMO runs under an alias, e.g. `BASE_URL = '/rdmo'` for `https://example.com/rdmo`. This setting is prepended to the URL settings (e.g. `LOGIN_URL`, `STATIC_URL`, `MEDIA_URL`) and cookie paths.
 
 See also: [General settings](general.md).
+
+### MULTISITE
+
+Default: `False`
+
+Controls whether the RDMO instance supports multiple sites. When enabled, it allows for different configurations and content for different domains.
+
+See also: [Multisite](multisite.md).
+
+### GROUPS
+
+Default: `False`
+
+If `True`, the visibility of projects can additionally be restricted to particular groups of users (see `PROJECT_VISIBILITY`).
 
 ## Authentication Settings
 
@@ -67,20 +81,6 @@ Default:
 ```
 
 Authentication backends control how users are authenticated. The default configuration includes both the RDMO-specific object permission backend and Django's standard model backend.
-
-### MULTISITE
-
-Default: `False`
-
-Controls whether the RDMO instance supports multiple sites. When enabled, it allows for different configurations and content for different domains.
-
-See also: [Multisite](multisite.md).
-
-### GROUPS
-
-Default: `False`
-
-Enables or disables group-based permissions and management features in RDMO.
 
 ### LOGIN_FORM
 
@@ -106,7 +106,7 @@ Default: `False`
 
 Enables or disables local user accounts (via [django-allauth](https://docs.allauth.org)), e.g. login with username and password, password reset and email confirmation.
 
-See also: [Django-allauth](authentication/allauth.md).
+See also: [django-allauth](authentication/allauth.md).
 
 ### ACCOUNT_SIGNUP
 
@@ -136,19 +136,19 @@ Date string (e.g. `'2025-01-01'`) of the latest version of the terms of use. Use
 
 Default: `('/admin', '/i18n', '/static', '/account')`
 
-URL prefixes, which can be accessed without accepting the terms of use.
+URL prefixes that can be accessed without accepting the terms of use.
 
 ### ACCOUNT_TERMS_OF_USE_EXCLUDE_URLS
 
 Default: `('/',)`
 
-Exact URL paths, which can be accessed without accepting the terms of use.
+Exact URL paths that can be accessed without accepting the terms of use.
 
 ### ACCOUNT_TERMS_OF_USE_EXCLUDE_URL_CONTAINS
 
 Default: `[]`
 
-Substrings: URL paths containing one of them can be accessed without accepting the terms of use.
+List of substrings. URL paths that contain one of them can be accessed without accepting the terms of use.
 
 ### ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS
 
@@ -160,7 +160,7 @@ Number of days after which email confirmation links expire.
 
 Default: `'optional'`
 
-Controls how email verification is handled. Options include `'optional'`, `'mandatory'`, or `'none'`.
+Controls how email verification is handled. Possible values are `'optional'`, `'mandatory'` and `'none'`.
 
 ### ACCOUNT_USERNAME_MIN_LENGTH
 
@@ -178,7 +178,7 @@ Minimum length required for passwords.
 
 Default: `False`
 
-Enables or disables user token functionality.
+If `True`, users can view their personal API token via the "API token" entry in the account menu and regenerate it there. The token can be used to authenticate against the RDMO API.
 
 ### SOCIALACCOUNT
 
@@ -186,7 +186,7 @@ Default: `False`
 
 Enables or disables social account authentication.
 
-See also: [Django-allauth](authentication/allauth.md).
+See also: [django-allauth](authentication/allauth.md).
 
 ### SOCIALACCOUNT_SIGNUP
 
@@ -198,7 +198,7 @@ Enables or disables signup via social accounts.
 
 Default: `[]`
 
-Defines groups that users are automatically added to when they sign up via a social account. The setting is a dictionary that maps the provider id to a list of group names, e.g.:
+Defines groups that users are automatically added to when they sign up via a social account. The setting is a dictionary that maps the provider ID to a list of group names, e.g.:
 
 ```python
 SOCIALACCOUNT_GROUPS = {
@@ -214,7 +214,7 @@ Setting of django-allauth. If `True`, users signing up via a social account skip
 
 See also: [SOCIALACCOUNT_AUTO_SIGNUP](https://docs.allauth.org/en/latest/socialaccount/configuration.html) in the django-allauth documentation.
 
-## Shibboleth Authentication
+## Shibboleth Settings
 
 ### SHIBBOLETH
 
@@ -240,7 +240,7 @@ URL to the Shibboleth logout endpoint.
 
 Default: `None`
 
-Regular expression, which is matched against the username on logout. Only users whose username matches are also logged out from Shibboleth (redirected to `SHIBBOLETH_LOGOUT_URL`). If `None`, all users are logged out from Shibboleth.
+Regular expression that is matched against the username on logout. Only users whose username matches are also logged out from Shibboleth (redirected to `SHIBBOLETH_LOGOUT_URL`). If `None`, all users are logged out from Shibboleth.
 
 ## Internationalization Settings
 
@@ -267,7 +267,7 @@ Default:
 )
 ```
 
-List of supported languages for the application.
+List of supported languages for the application. RDMO supports up to 5 languages. The order matters, since the content (e.g. questions and help texts) is stored in one field per language (`lang1` to `lang5`) in the same order. For this reason, it is recommended to configure this setting before any content is imported or created.
 
 See also: [General settings](general.md).
 
@@ -286,7 +286,7 @@ Default:
 }
 ```
 
-Database configuration. The default uses SQLite for development, but production environments should use PostgreSQL or MySQL.
+Database configuration. The default uses SQLite, which works well for development. For production, we recommend PostgreSQL or MySQL.
 
 See also: [Databases](databases.md).
 
@@ -296,7 +296,7 @@ See also: [Databases](databases.md).
 
 Default: `'django.core.mail.backends.console.EmailBackend'`
 
-Email backend to use for sending emails. In production, this should be configured to use a real email service.
+Email backend to use for sending emails. In production, you will usually want to configure a real email service.
 
 See also: [E-Mail](email.md).
 
@@ -322,13 +322,7 @@ EMAIL_RECIPIENTS_CHOICES = [
 
 Default: `False`
 
-Controls whether users can specify email recipients when sending notifications.
-
-### USER_API
-
-Default: `True`
-
-Controls whether personal information of users (e.g. username, name and email) is included in the API responses for users and project memberships. If `False`, only the ids are returned.
+If `True`, users can enter their own email recipients (one per line) when an issue is sent by email. If `EMAIL_RECIPIENTS_CHOICES` is also set, users can choose from those recipients, enter their own, or both.
 
 ## Project Settings
 
@@ -435,15 +429,15 @@ See also: [Export formats](export-formats.md).
 
 ### EXPORT_CONTENT_DISPOSITION
 
-Default `'attachment'`
+Default: `'attachment'`
 
-Controls how exported files are handled by the browser.
+Controls how exported files are handled by the browser. With `'attachment'`, the browser downloads the file. With any other value, no `Content-Disposition` header is sent, and the browser can display the file directly.
 
 ### EXPORT_MIN_REQUIRED_VERSION
 
 Default: `'2.1.0'`
 
-The minimal RDMO version, which is written into the `required` attribute of RDMO XML exports. Instances with an older version will refuse to import the file.
+The minimum RDMO version that is written into the `required` attribute of RDMO XML exports. Instances with an older version will refuse to import the file.
 
 ### PROJECT_TABLE_PAGE_SIZE
 
@@ -465,12 +459,6 @@ Enables or disables the issue tracking system for projects.
 
 See also: [Projects](projects.md).
 
-### PROJECT_ISSUE_PROVIDERS
-
-Default: `[]`
-
-List of issue providers that can be used for project issues.
-
 ### PROJECT_VIEWS
 
 Default: `True`
@@ -489,7 +477,100 @@ Enables or disables a contact form in the project interview, which users can use
 
 Default: `[]`
 
-List of email addresses, which receive the messages sent using the contact form (see `PROJECT_CONTACT`).
+List of email addresses that receive the messages sent using the contact form (see `PROJECT_CONTACT`).
+
+### PROJECT_FILE_QUOTA
+
+Default: `'10Mb'`
+
+Controls the maximum amount of storage space that can be used by files attached to projects.
+
+See also: [Projects](projects.md).
+
+### PROJECT_SEND_ISSUE
+
+Default: `False`
+
+If `True`, project members can send a task (issue) by email, optionally with the project answers and views as attachments, or to an external service using an issue provider (see `PROJECT_ISSUE_PROVIDERS`). The recipients can be configured with `EMAIL_RECIPIENTS_CHOICES` and `EMAIL_RECIPIENTS_INPUT`.
+
+See also: [E-Mail](email.md).
+
+### PROJECT_INVITE_TIMEOUT
+
+Default: `None`
+
+Time in seconds after which project invitations expire. If `None`, invitations never expire.
+
+### PROJECT_INVITE_USE_PROJECT_SITE
+
+Default: `False`
+
+If `True`, the link in the invitation email uses the domain of the site the project belongs to, instead of the current site. This is useful in a multisite setup.
+
+### PROJECT_SEND_INVITE
+
+Default: `True`
+
+If `True`, an email with an invitation link is sent when a user is invited to a project. If `False`, the invitation is still created, but no email is sent.
+
+See also: [E-Mail](email.md).
+
+### PROJECT_VIEWS_SYNC
+
+Default: `False`
+
+If `True`, the views of a project are automatically synchronized with the views available for its catalog (and site and groups). Users can then no longer add or remove views manually.
+
+### PROJECT_TASKS_SYNC
+
+Default: `False`
+
+If `True`, the tasks of a project are automatically synchronized with the tasks available for its catalog (and site and groups).
+
+### PROJECT_CREATE_RESTRICTED
+
+Default: `False`
+
+If `True`, only users in one of the groups listed in `PROJECT_CREATE_GROUPS` can create new projects (this also applies to copying projects). If `PROJECT_CREATE_GROUPS` is empty, regular users are not able to create projects. Superusers and users with the `projects.add_project` model permission (e.g. members of the `api` group) can always create projects.
+
+See also: [Projects](projects.md).
+
+### PROJECT_CREATE_GROUPS
+
+Default: `[]`
+
+List of group names. If `PROJECT_CREATE_RESTRICTED` is `True`, only members of these groups can create new projects. Has no effect if `PROJECT_CREATE_RESTRICTED` is `False`. For example:
+
+```python
+PROJECT_CREATE_RESTRICTED = True
+PROJECT_CREATE_GROUPS = ['project_creators']
+```
+
+### PROJECT_VALUES_CONFLICT_THRESHOLD
+
+Default: `0.01`
+
+A time delta in seconds for detecting conflicts in project values in case multiple users edit the same project values simultaneously.
+
+### NESTED_PROJECTS
+
+Default: `True`
+
+Enables or disables nested projects.
+
+See also: [Projects](projects.md).
+
+### PROJECT_VALUES_SEARCH_LIMIT
+
+Default: `10`
+
+Maximum number of results when searching for values of other projects in the interview (e.g. to reuse previous answers).
+
+## Plugin Settings
+
+Plugins are configured using lists of `(key, label, class)` tuples, where `key` is a unique identifier, `label` is shown in the user interface and `class` is the dotted Python path to the plugin class.
+
+See also: [Plugins](../plugins/index.md).
 
 ### PROJECT_EXPORTS
 
@@ -532,95 +613,29 @@ See also: [Projects](projects.md).
 
 Default: `[]`
 
-List of keys from `PROJECT_IMPORTS`, which are shown as separate entries in the project sidebar.
+List of keys from `PROJECT_IMPORTS` that are shown as separate entries in the project sidebar.
 
-### PROJECT_FILE_QUOTA
-
-Default: `'10Mb'`
-
-Controls the maximum amount of storage space that can be used by files attached to projects.
-
-See also: [Projects](projects.md).
-
-### PROJECT_SEND_ISSUE
-
-Default: `False`
-
-Enables or disables sending issues to users.
-
-See also: [E-Mail](email.md).
-
-### PROJECT_INVITE_TIMEOUT
-
-Default: `None`
-
-Time in seconds after which project invitations expire. If `None`, invitations never expire.
-
-### PROJECT_INVITE_USE_PROJECT_SITE
-
-Default: `False`
-
-If `True`, the link in the invitation email uses the domain of the site the project belongs to, instead of the current site. Useful in a multisite setup.
-
-### PROJECT_SEND_INVITE
-
-Default: `True`
-
-Enables or disables sending invitations to users.
-
-See also: [E-Mail](email.md).
-
-### PROJECT_VIEWS_SYNC
-
-Default: `False`
-
-If `True`, the views of a project are automatically synchronized with the views available for its catalog (and site and groups). Users can then no longer add or remove views manually.
-
-### PROJECT_TASKS_SYNC
-
-Default: `False`
-
-If `True`, the tasks of a project are automatically synchronized with the tasks available for its catalog (and site and groups).
-
-### PROJECT_CREATE_RESTRICTED
-
-Default: `False`
-
-The `PROJECT_CREATE_RESTRICTED` setting is a boolean flag that controls whether project creation is restricted in an RDMO instance.
-
-See also: [Projects](projects.md).
-
-### PROJECT_CREATE_GROUPS
+### PROJECT_ISSUE_PROVIDERS
 
 Default: `[]`
 
-The `PROJECT_CREATE_GROUPS` setting is used to restrict who can create new projects in an RDMO instance. It's part of a broader project creation restriction system that includes the `PROJECT_CREATE_RESTRICTED` setting.
+List of issue providers, which can be used to send project issues (tasks) to external services, e.g. an issue tracker. Each entry is a `(key, label, class)` tuple.
 
-### PROJECT_VALUES_CONFLICT_THRESHOLD
-
-Default: `0.01`
-
-A time delta in seconds for detecting conflicts in project values in case multiple users edit the same project values simultaneously.
-
-### NESTED_PROJECTS
-
-Default: `True`
-
-Enables or disables nested projects.
-
-See also: [Projects](projects.md).
+See also: [Issue providers](../plugins/index.md).
 
 ### OPTIONSET_PROVIDERS
 
 Default: `[]`
 
-List of option set providers.
+List of option set providers, which can be used to create dynamic option sets, e.g.:
 
-### PROJECT_VALUES_SEARCH_LIMIT
+```python
+OPTIONSET_PROVIDERS = [
+    ('re3data', _('Repositories from re3data'), 'rdmo_re3data.optionsets.re3data.Re3DataProvider'),
+]
+```
 
-Default: `10`
-
-Maximum number of results, when searching for values of other projects in the interview (e.g. to reuse previous answers).
+See also: [Option set providers](../plugins/index.md).
 
 ## Validation Settings
 
@@ -772,7 +787,7 @@ re.compile(r'''
 
 Regular expression for phone number validation.
 
-## Markdown and Templates
+## Markdown and Template Settings
 
 ### MARKDOWN_TEMPLATES
 
@@ -796,13 +811,13 @@ If `True`, the HTML generated from Markdown is sanitized using [nh3](https://nh3
 
 Default: `{}`
 
-Keyword arguments passed to `nh3.clean()`, when `MARKDOWN_CLEAN` is enabled. See the [nh3 documentation](https://nh3.readthedocs.io) for the available options.
+Keyword arguments passed to `nh3.clean()` when `MARKDOWN_CLEAN` is enabled. See the [nh3 documentation](https://nh3.readthedocs.io) for the available options.
 
 ### TEMPLATES_EXECUTE_SCRIPT_TAGS
 
 Default: `False`
 
-If `True`, `<script>` tags in content rendered in the project interview (e.g. in question or page help texts) are executed. Only enable this if all content editors are trusted.
+If `True`, `<script>` tags in content rendered in the project interview (e.g. in question or page help texts) are executed. We recommend enabling this only if all content editors are trusted.
 
 ## Other Settings
 
@@ -812,8 +827,14 @@ Default: `'http://example.com/terms'`
 
 URI prefix used to build the URIs of content elements (e.g. attributes, options, conditions, questions, tasks and views) when no URI prefix is set on the element itself.
 
+### USER_API
+
+Default: `True`
+
+Controls whether personal information of users (e.g. username, name and email) is included in the API responses for users and project memberships. If `False`, only the IDs are returned.
+
 ### REPLACE_MISSING_TRANSLATION
 
 Default: `False`
 
-Controls whether missing translations should be replaced with the default language version.
+If `True`, a missing translation of a content element (e.g. a question text) is replaced with the first available translation, in the order of `LANGUAGES`.
