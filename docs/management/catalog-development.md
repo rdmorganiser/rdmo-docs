@@ -856,6 +856,119 @@ Each of the three possible answers is an *Option* in RDMO.
 
 * *Attributes* are at the heart of RDMO, linking content elements to project values. They play a crucial role in ensuring consistency and interoperability across different [*Catalogs*](#catalog) and RDMO instances.  You can learn more about them in the section [Understanding Attributes](#understanding-attributes).
 
+## Formatting help texts
+
+Formatting can improve the readability and structure of help texts, for example by highlighting important information, adding links, or organising content into lists.
+
+RDMO supports three ways of formatting and extending help texts:
+
+* HTML tags
+* Markdown syntax
+* RDMO-specific custom markdown tags
+
+### HTML
+
+HTML tags can be used to format help texts, for example `<b>` for bold text, `<i>` for italic text, or `<a href="...">` for hyperlinks.
+
+### Markdown
+
+Markdown provides a simpler and more readable alternative to HTML for common formatting tasks. Some  examples are
+
+| Formatting | Syntax |
+| --- | --- |
+| Bold | `**Your text**` or `__Your text__` |
+| Italic | `*Your text*` or `_Your text_`|
+| Hyperlink | `[Link text](https://example.org)` |
+
+**Unordered list**
+
+```markdown
+* Item 1
+* Item 2
+* Item 3
+```
+
+**Ordered list**
+
+```markdown
+1. Item 1
+1. Item 2
+1. Item 3
+```
+
+### Custom Markdown tags
+
+A few custom tags are available that provide additional formatting options and support the reuse of predefined content.
+
+| Name | Syntax | Description |
+| --- | --- | --- |
+| Collapsible section | `{more}` | Hides subsequent text behind a "show more" link.<br>The user can expand and collapse the text. |
+| Tooltip | `[text]{tooltip}` | Displays additional information when hovering<br>over the specified text. |
+| Markdown template | `{{ template_code }}` | Inserts a predefined, reusable text block<br>configured in `MARKDOWN_TEMPLATES`. |
+
+#### Tooltip
+
+Tooltips provide additional information, such as definitions or explanations, without interrupting the flow of the text. The information is displayed when the user hovers over the specified text.
+
+**Syntax**
+
+```
+[text]{tooltip}
+```
+
+**Example**
+
+```
+[FAIR]{Findable, Accessible, Interoperable, Reusable}
+```
+
+![](../_static/img/how-to-guide/tag_tooltip.png)
+
+#### Collapsible section
+
+Collapsible sections allow supplementary information to be hidden by default. Users can expand the section to display the additional text.
+
+The `{more}` tag only applies to text on the same line. All text intended to be part of the collapsible section must therefore be written on a single line.
+
+**Syntax**
+
+```
+Visible text {more} collapsible text
+```
+
+**Example**
+
+```
+This text is always visible. {more} This text is only visible when the section is expanded.
+```
+
+![](../_static/img/how-to-guide/tag_more.png)
+![](../_static/img/how-to-guide/tag_more2.png)
+
+#### Markdown templates
+
+Markdown templates allow predefined text blocks to be reused across multiple questions and catalogues. Their content can be maintained centrally without having to update each catalogue individually.
+
+Markdown templates must be defined and configured at the server level by an instance administrator. They cannot be created or modified through the management interface.
+
+**Syntax**
+
+```
+{{ template_code }}
+```
+
+**Example**
+
+```
+{{ contact_information }}
+```
+
+This example inserts the content of a Markdown template registered under the identifier `contact_information`. For instructions on how to configure templates, see
+[Markdown templates](../themes/index.md#markdown-templates)
+
+When transferring catalogs between RDMO instances, the referenced Markdown templates must also be available on the target instance.
+
+
 ## How to contribute
 
 If you have any issues by reading and understanding or any wishes what also should be included here, feel free to [create an issue](https://github.com/rdmorganiser/rdmo-docs/issues) or contact the rdmo group directly via [rdmo-contentgruppe@listserv.dfn.de](mailto:rdmo-contentgruppe@listserv.dfn.de). 
