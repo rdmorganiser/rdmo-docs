@@ -25,7 +25,9 @@ To be usable by RDMO, the plugins need to be available in the virtual environmen
     pip install git+https://github.com/rdmorganiser/rdmo-plugins-madmp
 	```
 
-2.	If you intent to write plugins yourself or if you want to modify our plugins, you should create a python package in your `rdmo-app`, which is just a directory containing an empty `__init__.py` file. Python files in this directory are then automatically available to your RDMO instance.
+2.  To modify an existing plugin, fork its repository and adapt or extend it. This makes it easy to open pull requests and contribute your changes back to our official repository. 
+
+3.	If you intent to write plugins yourself, you should create a python package in your `rdmo-app`, which is just a directory containing an empty `__init__.py` file. Python files in this directory are then automatically available to your RDMO instance.
 
 	```bash
 	mkdir my_plugins
@@ -89,7 +91,7 @@ Custom snapshot exports are created very similar to project exports. They are in
 The export plugin needs to be added to the `PROJECT_SNAPSHOT_EXPORTS` in `config/settings/local.py`, e.g.:
 
 ```python
-PROJECT_EXPORTS = [
+PROJECT_SNAPSHOT_EXPORTS = [
     ('xml', _('as RDMO XML'), 'rdmo.projects.exports.RDMOXMLExport'),
 ]
 ```
@@ -104,7 +106,7 @@ In addition, a `process()` needs to be implemented which takes no arguments and 
 
 Please refer to <https://github.com/rdmorganiser/rdmo/blob/main/rdmo/projects/imports.py> for the default project import plugins and code examples. The RDMO code that the plugins re-use is located in modules of the <https://github.com/rdmorganiser/rdmo/blob/main/rdmo/projects/views> package (in the classes `ProjectCreateUploadView`, `ProjectCreateImportView`, `ProjectUpdateUploadView`, `ProjectUpdateImportView`).
 
-As with the exports, it is also possible to create `ImportProvider` plugins, which import from a remote web service. In addition, these plugins need to implement a `render()` and `submit()` function, which are used on GET resp. POST requests, as is the case for the exports. They can also be combined with OAuth2 authentication. The [GitHub](https://github.com/rdmorganiser/rdmo-plugins-github) and [GitLab](https://github.com/rdmorganiser/rdmo-plugins-gitlab) import plugins can be considered example implementations: <https://github.com/rdmorganiser/rdmo/blob/main/rdmo/projects/imports.py>.
+As with the exports, it is also possible to create `ImportProvider` plugins, which import from a remote web service. In addition, these plugins need to implement a `render()` and `submit()` function, which are used on GET and POST requests, as is the case for the exports. They can also be combined with OAuth2 authentication. The [GitHub](https://github.com/rdmorganiser/rdmo-plugins-github) and [GitLab](https://github.com/rdmorganiser/rdmo-plugins-gitlab) import plugins can be considered example implementations: <https://github.com/rdmorganiser/rdmo/blob/main/rdmo/projects/imports.py>.
 
 The import plugin needs to be added to the `PROJECT_IMPORTS` in `config/settings/local.py`. The default settings are:
 
@@ -123,8 +125,18 @@ PROJECT_IMPORTS = [
     ('madmp', _('from maDMP'), 'rdmo_madmp.imports.MaDMPImport'),
     ('datacite', _('from DataCite XML'), 'rdmo_datacite.imports.DataCiteImport'),
     ('radar', _('from RADAR XML'), 'rdmo_radar.imports.RadarImport'),
-    ('github', _('Import from GitHub'), 'rdmo_github.imports.GitHubImport'),
-    ('gitlab', _('Import from GitLab'), 'rdmo_gitlab.imports.GitLabImport'),
+    ('github', _('from GitHub'), 'rdmo_github.providers.imports.GitHubImportProvider'),
+    ('gitlab', _('from GitLab'), 'rdmo_gitlab.providers.imports.GitLabImportProvider'),
+]
+```
+
+To enable `ImportProvider` plugins for creating or updating projects, add their plugin keys to `PROJECT_IMPORTS_LIST`. Otherwise, they won’t be available. Update `config/settings/local.py`, for example:
+
+```python
+PROJECT_IMPORTS_LIST += [
+    # e.g. the entries for each specific project import provider plugin
+    'github', 
+    'gitlab'
 ]
 ```
 
@@ -162,25 +174,6 @@ OPTIONSET_PROVIDERS = [
 
 Afterwards they can be assigned to option sets in the management interface: : _Management_ → _Option sets_ → _Create new option set_. In the _Create option set_ choose the plugin in the provider field.
 
-### Setup of re3data optionset plugin
-
-In order to use the re3data.org provider from [rdmo-plugins-re3data](https://github.com/rdmorganiser/rdmo-plugins-re3data), add the following to your `config/settings/local.py`
-
-```python
-OPTIONSET_PROVIDERS = [
-    ('re3data', _('Repositories from re3data'), 'rdmo_re3data.providers.Re3DataProvider')
-]
-```
-
-The re3data optionset will query [re3data.org](https://www.re3data.org/) for repositories that match the research field of the project (as given by the `project/research_field/title` Attribute).
-s
-After configuration of the re3data optionset plugin a new optionset must be added in _Management_ → _Option sets_ → _Create new option set_. In the _Create option set_ choose the re3data Provider in the provider field. Don't forget to choose an appropriate key.
-
-This plugin uses two steps and therefore needs two questions configured in your catalog. Choose _Management_ → _Questions_ and then on the right side the catalog where you want to use the plugin.
-- The first question is the research field and must have the _Attribute_ `project/research_field/title` with the _Option set_ `options/research_fields`. Select _is collection_, if you want to select more than one research field. Select appropriate widget type like Drop-Down or Autocomplete with _Value type_ Text.
-- The second question uses the _Attribute_ of the first question `project/research_field/title`. As _Attribute_ you can use the existing one `project/dataset/sharing/repository` or create your own one (_Management_ → _Domain_, see [Domain](../management/data-model.md#data-model)). Select the previous created _Option set_ (re3data). Also choose appropriate _Widget type_ like _Select drop-down_ with _Value type_ Text.
-
-
 ## Issue providers
 
 Note: Issue providers were previously referred to as service providers.
@@ -191,50 +184,33 @@ The function `send_issue(self, request, issue, integration, subject, message, at
 
 The provider can also implement a `webhook(self, request, integration)` which is used to provide a webhook within RDMO to enable the external service to trigger actions, e.g. when an issue is closed.
 
-Furthermore, it needs to implement a property `fields`, which returns the option fields, which users need to enter when adding an integration to a project. For GitHub, this is the repository and a secret string to secure the webhook. Please refer to the [implementation of the GitHubProvider](https://github.com/rdmorganiser/rdmo/blob/main/rdmo/services/providers.py) for more details.
+Furthermore, it needs to implement a property `fields`, which returns the option fields, which users need to enter when adding an integration to a project. For GitHub, this is the repository and a secret string to secure the webhook. Please refer to the [implementation of the GitHubProvider](https://github.com/rdmorganiser/rdmo-plugins-github/blob/main/rdmo_github/providers/issues.py) for more details.
 
-### GitHub issue provider
 
-The GitHub provider ships with RDMO, needs to be added to the `SERVICE_PROVIDERS` in `config/settings/local.py` in order to be used:
+## Customization of Plugins
+
+`ExportProvider` and `ImportProvider` plugins can bundle their own CSS and JavaScript. An example implementation can be found in [rdmo-maus](https://github.com/rdmorganiser/rdmo-plugins-maus/tree/main/rdmo_maus/static/plugins). To include custom assets, add these directories to your plugin:
 
 ```python
-SERVICE_PROVIDERS = [
-    ('github', _('GitHub'), 'rdmo_github.providers.GitHubProvider'),
-]
+static/plugins/css/ — for stylesheets
+static/plugins/js/ — for scripts
 ```
 
-In addition, an "App" has to be registered with GitHub, and the `client_id` and the `client_secret` needs to be configured in `config/settings/local.py`:
+Example structure:
 
 ```python
-GITHUB_PROVIDER = {
-    'client_id': '',
-    'client_secret': ''
-}
-```
-
-Then users can add an integration to their projects, which requires setting the repo in the form `<user>/<repo>` the tasks from RDMO are send to.
-
-Additionally, but probably only if the project in RDMO is also managed by RDMO staff, a secret can be added to enable GitHub to communicate to RDMO when an issue has been closed. For this to work, a webhook has to be added at `https://github.com/<user>/<repo>/settings/hooks`. The webhook has to point to `https://<your rdmo url>/projects/<project_id>/integrations/<integration_id>/webhook/`, the content type is `application/json` and the secret has to be exactly the secret entered in the integration.
-
-### GitLab issue provider
-
-The GitLab issue provider works almost exactly like the GitHub provider, with the exception that the `GITLAB_PROVIDER` settings must contain a `gitlab_url` entry, e.g.:
-
-```python
-SERVICE_PROVIDERS = [
-    ('gitlab', _('GitLab'), 'rdmo_gitlab.providers.GitLab'),
-]
-
-GITHUB_PROVIDER = {
-    'gitlab_url': 'https://gitlab.com',
-    'client_id': '',
-    'client_secret': ''
-}
+your_plugin/
+  static/
+    plugins/
+      css/
+        your_plugin.css
+      js/
+        your_plugin.js
 ```
 
 ## Examples of how to install plugins
 
-As mentioned above, there are two possibilities of how to install a specific plugin from [rdmo-plugins](https://github.com/rdmorganiser/rdmo-plugins). Depending on your use case you should pick the one that fits you more. The first one using `pip` does a good job if you are just planning to use the plugins from the repo without modifying these. The other method requires to copy the necessary python files into your local app folder which has advantages if you are planning to modify existing or create your own plugins.
+As mentioned above, there are two possibilities of how to install a specific plugin from [rdmo-plugins](https://github.com/rdmorganiser/rdmo-plugins). Depending on your use case you should pick the one that fits you more. The first one using `pip` does a good job if you are just planning to use the plugins from the repo without modifying these. The other methods require to copy the necessary python files into your local app folder which has advantages if you are planning to modify existing or create your own plugins.
 
 Please note that the imports require Django's translation utils and that we usually use these with an underscore. If you are getting import errors please check if you have the first of the following lines at the beginning of your `local.py`. You also need to import `PROJECT_EXPORTS` and `PROJECT_IMPORTS` as we will later append our imports to these lists. Make sure you also have the second line in your `local.py`.
 
