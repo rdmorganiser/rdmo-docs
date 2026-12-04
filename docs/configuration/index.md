@@ -8,7 +8,7 @@ config/settings/local.py
 
 This `local.py` module is copied from the template `config/settings/sample.local.py`, contained in the `rdmo-app`, during the installation process. The module is ignored by git and is meant to contain your local adjustments and secret information (e.g. database connections).
 
-In principle, the `config/settings/local.py` module can be used to override all of the default settings of RDMO. A complete description of settings relevant for RDMO is given in [here](./settings).
+In principle, the `config/settings/local.py` module can be used to override all of the default settings of RDMO. A complete description of the settings relevant for RDMO is given [here](settings.md).
 
 ---
 
