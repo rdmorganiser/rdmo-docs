@@ -13,4 +13,5 @@ views
 export
 roles
 catalog-development
+merge-attributes
 ```
