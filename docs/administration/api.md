@@ -4,7 +4,13 @@ RDMO has an API which can be used to retrieve data in a machine readable manner.
 
 ## Authentication
 
-In order to access any data entered into RDMO through the programmable API, a user needs to have a token associated with him. This is done in the admin interface under **AUTH TOKEN / Tokens**. To create a token, click **Add token** on the button at the right and:
+The recommended way to access RDMO using its programmable API, is by using authentication tokens.
+
+### Admin Issues Tokens
+
+A token can always be created in the admin interface under **AUTH TOKEN / Tokens**.
+
+To create a token, click **Add token** on the button at the right and:
 
 1. Select the **user** for the new token.
 2. Save the token.
@@ -17,9 +23,22 @@ Authorization: Token $YOUR_TOKEN
 
 Requests without valid credentials are rejected, depending on the endpoint with status code 401 or 403. Most endpoints additionally check the model permissions of the user, in which case an authenticated user without the required permission receives status code 403. A `Superuser` has all permissions, other users need to be granted the corresponding permissions (e.g. through a group).
 
+### User Issued Tokens
+
+Administrators can set `ACCOUNT_ALLOW_USER_TOKEN = True` in `local.py`.
+Then users can create and refresh tokens on their own at `API Token` in the user menu or browsing to `https://$YOUR_RDMO/account/token/`.
+
+**Note:** If you use single-sign-on as access control, an API token bypasses that.
+
+### Basic Authentication, Session Authentication
+
+Additional supported are [the 'Basic' HTTP Authentication Scheme](https://www.rfc-editor.org/info/rfc7617/), and session-based authentication.
+These are used by the Web-App parts of RDMO.
+While techically available, they are not recommended for using the API.
+
 ## API Layout / OpenAPI
 
-RDMO describes its API using the [OpenAPI](https://www.openapis.org/) 3 specification. The description is generated with [drf-spectacular](https://drf-spectacular.readthedocs.io/), which also provides the interactive documentation pages and the machine-readable schema. The formerly used [Django REST Swagger](https://github.com/marcgibbons/django-rest-swagger) is no longer maintained and is not used by RDMO anymore.
+RDMO describes its API using the [OpenAPI](https://www.openapis.org/) 3 specification. The description is generated with [drf-spectacular](https://drf-spectacular.readthedocs.io/), which also provides the interactive documentation pages and the machine-readable schema.
 
 The interactive documentation can help you to design API queries because it gives a well-arranged overview of all the available endpoints and query parameters. It also serves as the reference for the filters that each endpoint provides.
 
@@ -92,17 +111,22 @@ Add `--validate` to check the generated schema for errors.
 
 ### API Structure
 
+Users and Authentication (requires admin permissions)
 ```text
 /api/v1/accounts/users
 /api/v1/accounts/users/{id}
 
-/api/v1/conditions/conditions
-/api/v1/conditions/conditions/{id}
-
 /api/v1/core/groups
 /api/v1/core/groups/{id}
+
 /api/v1/core/sites
 /api/v1/core/sites/{id}
+```
+
+Content Management (requires management permissions)
+```
+/api/v1/conditions/conditions
+/api/v1/conditions/conditions/{id}
 
 /api/v1/domain/attributes
 /api/v1/domain/attributes/{id}
@@ -111,13 +135,6 @@ Add `--validate` to check the generated schema for errors.
 /api/v1/options/optionsets/{id}
 /api/v1/options/options
 /api/v1/options/options/{id}
-
-/api/v1/projects/projects
-/api/v1/projects/projects/{id}
-/api/v1/projects/snapshots
-/api/v1/projects/snapshots/{id}
-/api/v1/projects/values
-/api/v1/projects/values/{id}
 
 /api/v1/questions/catalogs
 /api/v1/questions/catalogs/{id}
@@ -135,6 +152,16 @@ Add `--validate` to check the generated schema for errors.
 
 /api/v1/views/views
 /api/v1/views/views/{id}
+```
+
+Project Management (available to every user)
+```text
+/api/v1/projects/projects
+/api/v1/projects/projects/{id}
+/api/v1/projects/snapshots
+/api/v1/projects/snapshots/{id}
+/api/v1/projects/values
+/api/v1/projects/values/{id}
 ```
 
 The API structure is roughly determined by the element types of which data can be fetched. The `{id}` placeholder at the end of the URLs is indicating that an element ID can be provided to fetch data of a distinct single element. So basically we have two types of requests. The first returning lists of elements and the second returning single elements. Many of the endpoints provide multiple filter functions that are accessible using request parameters. If you for example would like to retrieve information about the admin user you could use `?username=admin` as filter parameter at the end of the url.
