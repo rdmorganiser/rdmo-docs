@@ -44,7 +44,7 @@ SOCIALACCOUNT_AUTO_SIGNUP = False
 INSTALLED_APPS += [
     'allauth',
     'allauth.account',
-    'allauth.socialaccount'
+    'allauth.socialaccount',
     'allauth.socialaccount.providers.facebook',
     'allauth.socialaccount.providers.github',
     'allauth.socialaccount.providers.google',
@@ -57,7 +57,14 @@ AUTHENTICATION_BACKENDS.append('allauth.account.auth_backends.AuthenticationBack
 MIDDLEWARE.append('allauth.account.middleware.AccountMiddleware')
 ```
 
-to your `config/settings/local.py`. The setting `SOCIALACCOUNT = True` is used by RDMO to show certain parts of the user interface connected to 3rd party accounts, while as before, the lines after `INSTALLED_APPS` enable the feature to be used by RDMO. `SOCIALACCOUNT_AUTO_SIGNUP = True` forces new users to fill out a signup form even if the provider does provide the email address. Each provider has a separate app you need to add to `INSTALLED_APPS`. A list of all providers supported by django-allauth can be found [here](https://docs.allauth.org/en/latest/socialaccount/providers/index.html).
+to your `config/settings/local.py`. Set `SOCIALACCOUNT = True` to display the social account options in RDMO. Include the app for each [provider](https://docs.allauth.org/en/latest/socialaccount/providers/index.html) you use in `INSTALLED_APPS`.
+
+The example above disables new social account registrations with [`SOCIALACCOUNT_SIGNUP = False`](../settings.md#socialaccount-signup). If you enable registration, [`SOCIALACCOUNT_AUTO_SIGNUP`](../settings.md#socialaccount-auto-signup) controls the signup form:
+
+- `False` (the RDMO default) shows the form even when the provider supplies an email address.
+- `True` lets django-allauth skip the form when the provider supplies the required information and there is no conflict, such as a duplicate email address.
+
+If your institution manages accounts centrally, review [`LOGIN_FORM`](../settings.md#login-form), [`PROFILE_UPDATE`](../settings.md#profile-update) and [`PROFILE_DELETE`](../settings.md#profile-delete). These control the visibility of the local login form and whether users can edit or delete their profiles. Test the provider login before hiding the local login form.
 
 Once the installation is complete, the credentials of your OAUTH provider need to be entered in the admin interface. This is covered in the [administration chapter](../../administration/allauth) of this documentation.
 
@@ -147,6 +154,10 @@ INSTALLED_APPS += [
     'allauth.socialaccount.providers.openid_connect',
 ]
 ```
+
+If you already initialized the database before adding the django-allauth apps, run [`python manage.py migrate`](../databases.md#initializing-the-database) again to apply any pending migrations.
+
+If your OpenID Connect provider uses a private certificate authority, the RDMO process must trust that authority when connecting to the provider. For deployments using Requests, set [`REQUESTS_CA_BUNDLE`](https://requests.readthedocs.io/en/latest/user/advanced/#ssl-cert-verification) in the service environment to the path of a PEM bundle containing the private CA and any other CAs the service needs. Keep certificate verification enabled.
 
 The **OpenID Connect** callback URL for each configured server will use the  `provider_id` as the `{id}` in `accounts/{id}/login/callback/`.
 
